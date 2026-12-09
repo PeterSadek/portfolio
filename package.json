@@ -18,7 +18,7 @@
   "homepage": "https://github.com/PeterSadek/portfolio#readme",
   "description": "",
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
+    "@google/genai": "^3.8.0",
     "openai": "^6.39.0"
   }
 }

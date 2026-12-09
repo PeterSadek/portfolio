@@ -1,4 +1,4 @@
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { GoogleGenAI } = require("@google/genai");
 const OpenAI = require("openai");
 
 module.exports = async function handler(req, res) {
@@ -6,8 +6,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ message: "Method Not Allowed" });
   }
 
-  const { systemPrompt, userMessage } = req.body;
-  const prompt = `${systemPrompt}\n\nUser Question: ${userMessage}`;
+  const { systemPrompt, userMessage } = req.body || {};
 
   if (!systemPrompt || !userMessage) {
     return res
@@ -15,17 +14,26 @@ module.exports = async function handler(req, res) {
       .json({ message: "Missing required fields: systemPrompt, userMessage" });
   }
 
+  const prompt = `${systemPrompt}\n\nUser Question: ${userMessage}`;
+
   try {
     if (!process.env.GEMINI_API_KEY) {
       throw new Error("Missing GEMINI_API_KEY");
     }
 
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: userMessage,
+      config: {
+        systemInstruction: systemPrompt,
+      },
+    });
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+    const text = response.text;
+    if (!text) {
+      throw new Error("Empty response from Gemini API");
+    }
 
     res.status(200).json({ text });
   } catch (geminiError) {
