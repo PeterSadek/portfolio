@@ -8,6 +8,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -19,6 +20,7 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
     background-color: var(--base-100);
     color: var(--base);
+    overflow-x: clip;
 }
 
 
@@ -79,7 +81,7 @@ body.dark-mode {
 
 
 header {
-    border: 1px solid var(--header-border-color, rgba(0, 0, 0, 0.1));
+    border-bottom: 1px solid var(--header-border-color, rgba(0, 0, 0, 0.1));
     margin-left: -1rem;
     margin-right: -1rem;
     position: sticky;
@@ -99,7 +101,7 @@ header {
         position: relative;
 
         @media (max-width:768px) {
-            padding: 8px 1rem;
+            padding: 10px 1rem;
         }
 
         .logo-holder {
@@ -125,10 +127,30 @@ header {
                 margin-right: 10px;
                 font-size: 32px;
 
+                @media (max-width: 768px) {
+                    width: 44px;
+                    height: 44px;
+                    font-size: 22px;
+                }
+
+                @media (max-width: 400px) {
+                    width: 38px;
+                    height: 38px;
+                    font-size: 18px;
+                    margin-right: 8px;
+                }
             }
 
             .logo-text {
                 flex: 1;
+
+                @media (max-width: 768px) {
+                    font-size: 18px;
+                }
+
+                @media (max-width: 400px) {
+                    font-size: 16px;
+                }
             }
         }
 
@@ -149,6 +171,12 @@ header {
                         display: inline-block;
                         padding: 10px 20px;
                         color: var(--base);
+                        white-space: nowrap;
+
+                        @media (max-width: 960px) and (min-width: 769px) {
+                            padding: 8px 12px;
+                            font-size: 18px;
+                        }
 
                         &:hover {
                             background: var(--base-800);
@@ -173,17 +201,22 @@ header {
                 color: var(--base-800);
 
                 @media (max-width:768px) {
-                    display: inline-block;
+                    display: inline-flex;
+                    align-items: center;
                     position: absolute;
-                    top: 20px;
-                    right: 5px;
+                    top: 16px;
+                    right: 8px;
+
+                    svg {
+                        width: 32px;
+                        height: 32px;
+                    }
+                }
+
+                @media (max-width: 400px) {
+                    top: 13px;
                 }
             }
-        }
-
-        @media (max-width: 1024px) {
-            flex-direction: column;
-            align-items: center;
         }
 
         @media (max-width: 768px) {
@@ -191,7 +224,6 @@ header {
             align-items: center;
 
             nav {
-                margin-top: 10px;
                 width: 100%;
 
                 ul {
@@ -209,6 +241,7 @@ header {
 
                     &.active {
                         display: flex;
+                        margin-top: 10px;
                         max-height: 500px;
                     }
                 }
@@ -304,6 +337,7 @@ h1 {
 
 .hero {
     display: flex;
+    padding-top: 25px;
 
 
     @media (max-width: 1024px) {
@@ -318,6 +352,10 @@ h1 {
         padding: 30px;
         border-radius: 30px;
         justify-content: center;
+
+        @media (max-width: 480px) {
+            padding: 20px;
+        }
 
         .call-to-action {
             margin-top: 20px;
@@ -352,6 +390,7 @@ h1 {
                     gap: 10px;
                     color: var(--base-800);
                     /* Ensure contact text uses a variable */
+                    overflow-wrap: anywhere;
                 }
 
                 @media(max-width: 375px) {
@@ -370,9 +409,18 @@ h1 {
         align-items: flex-end;
         padding: 0 30px;
 
+        @media (max-width: 1024px) {
+            margin-top: 40px;
+        }
+
         img {
-            max-width: 420px;
-            margin-top: -60px;
+            max-width: 500px;
+            margin-top: -100px;
+
+            @media (max-width: 1024px) {
+                max-width: 440px;
+                margin-top: -75px;
+            }
         }
     }
 
@@ -384,7 +432,7 @@ h1 {
     margin-left: -1rem;
     margin-right: -1rem;
 
-    @media (max-width: 768px) {
+    @media (max-width: 1440px) {
         border-radius: 0;
     }
 
@@ -397,8 +445,15 @@ h1 {
         padding: 1px 0;
     }
 
+    .container {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
     .marquee {
-        width: 100vw;
+        width: 100%;
         max-width: 100%;
         height: 128px;
         overflow: hidden;
@@ -407,11 +462,23 @@ h1 {
 
         .track {
             position: absolute;
+            width: max-content;
+            height: 100%;
             white-space: nowrap;
             will-change: transform;
             animation: marquee 40s linear infinite;
             display: flex;
-            gap: 10px;
+            align-items: center;
+            gap: 20px;
+            padding-right: 20px;
+
+            img {
+                height: 100px;
+                width: auto;
+                max-width: 128px;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
 
             &:hover {
                 animation-play-state: paused;
@@ -422,11 +489,11 @@ h1 {
 
 @keyframes marquee {
     0% {
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 
     100% {
-        transform: translateX(-50%);
+        transform: translate3d(-50%, 0, 0);
     }
 }
 
@@ -743,13 +810,17 @@ footer {
 
 
     @media (max-width: 768px) {
-
         position: absolute;
-        top: 25px;
-        right: 70px;
+        top: 18px;
+        right: 52px;
+        width: 1.75rem;
         margin-left: 0;
         order: 99;
+    }
 
+    @media (max-width: 400px) {
+        top: 15px;
+        right: 48px;
     }
 
     @media (min-width:769px) {
