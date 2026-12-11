@@ -1,0 +1,34 @@
+# Peter Sadek
+
+> Front-End Developer in Egypt building fast, accessible websites and web apps with React, Next.js, TypeScript, and Astro.
+
+Peter Sadek holds a Bachelor's degree in Computer Science from Tanta University and completed the Information Technology Institute (ITI) Intensive Code Camp. Since April 2025, he has worked as a Front-End Developer at DB Investing across 15+ corporate websites, campaign platforms, and customer-facing products, focusing on performance optimization (raising Lighthouse scores from 65-75 to 90-98), 13+ language internationalization with Arabic RTL support, and accessible UI architecture. Core skills include JavaScript (ES6+), TypeScript, HTML5, CSS3, React, Next.js, Astro, Redux, Zustand, Tailwind CSS, Shadcn/UI, REST APIs, Supabase, Firebase, Zod, Git/GitHub, and Figma.
+
+## Main Pages
+- [Portfolio Home](https://petersadek.dev/): Overview, skills, work experience, featured projects, and interactive AI assistant
+- [Technical Articles](https://petersadek.dev/articles/): Index of front-end engineering guides
+- [Resume (PDF)](https://petersadek.dev/Peter_Sadek_Resume.pdf): Full downloadable resume
+
+## Technical Articles
+- [Building a Resilient Portfolio AI Chatbot with Gemini (@google/genai) and Groq Fallback](https://petersadek.dev/articles/gemini-groq-fallback-chatbot.html): Vercel serverless endpoint using @google/genai, Groq Responses API failover, and DOM-synced prompts
+- [Front-End Performance Optimization: WebP, Lazy Loading & Core Web Vitals](https://petersadek.dev/articles/frontend-performance-core-web-vitals.html): Core Web Vitals thresholds (LCP, INP, CLS), WebP assets, selective lazy loading, and composited CSS animations
+- [Building Multilingual & RTL Web Apps in Astro and Next.js (next-intl)](https://petersadek.dev/articles/multilingual-rtl-astro-nextjs.html): Locale routing, dynamic dir="rtl" attributes, and CSS/Tailwind logical properties
+- [Type-Safe Form Validation in React and Next.js with TypeScript and Zod](https://petersadek.dev/articles/typesafe-form-validation-typescript-zod.html): Runtime schema validation with z.object, z.infer, and safeParse
+
+## Featured Projects
+- [DB Investing](https://dbinvesting.com/en/): Corporate website built with Astro.js, Tailwind CSS, and Schema.org structured data
+- [Client Zone](https://secure.dbinvesting.com/): Customer portal and IB dashboard built with Next.js, TypeScript, Zod, and Sumsub SDK
+- [Audiotherapy](https://audiotherapy.app/): Full-stack lyrics and music context app built with Next.js 16, TypeScript, Supabase, Zustand, Shadcn/UI, Google Gemini, and Groq
+- [Ta7wesha](https://ta7wesha.com/en/): Bilingual (AR/EN) Egyptian gold and currency dashboard built with Next.js 16, TypeScript, Tailwind CSS, Supabase, Recharts, Upstash Redis, and next-intl
+- [Reserve Mate](https://reserve-mate.vercel.app/): Hotel booking web app built with Next.js, Bootstrap, and Firebase
+- [Game Hub](https://game-hub-two-kappa.vercel.app/): Game discovery app built with React, TypeScript, and Chakra UI
+- [ReactMeals](https://meals-app-sage-one.vercel.app/): Meal-ordering app built with React, Firebase, and CSS3
+
+## Contact & Profiles
+- [GitHub](https://github.com/PeterSadek): Open-source repositories and portfolio source code
+- [LinkedIn](https://www.linkedin.com/in/peter-sadek-9317611b3/): Professional profile and work history
+- [Email](mailto:Peter_Sadek@outlook.com): Direct contact for professional inquiries
+
+## Optional
+- [Sitemap](https://petersadek.dev/sitemap.xml): XML sitemap of all indexable pages
+- [Portfolio Repository](https://github.com/PeterSadek/portfolio): Source code for petersadek.dev
