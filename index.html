@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peter Sadek | Front-End Developer</title>
+  <title>Peter Sadek | Front-End Developer (React, Next.js, TypeScript)</title>
   <meta name="description"
-    content="Peter Sadek is a Front-End Developer building websites and web apps with React, Next.js, TypeScript, and Astro. He focuses on clear interfaces, strong performance, and multilingual user experiences." />
+    content="Peter Sadek is a Front-End Developer in Egypt building fast, accessible websites and web apps with React, Next.js, TypeScript, and Astro." />
   <meta name="keywords"
     content="Peter Sadek, Front-End Developer, React, Next.js, TypeScript, Astro, JavaScript, Tailwind CSS, Shadcn UI, responsive web design, accessibility, SEO, internationalization" />
   <meta name="author" content="Peter Sadek" />
@@ -45,8 +45,23 @@
         "@type": "Person",
         "name": "Peter Sadek",
         "url": "https://petersadek.dev/",
+        "image": "https://petersadek.dev/imgs/peter-sadek.webp",
         "jobTitle": "Front-End Developer",
-        "description": "Front-End Developer working with React, Next.js, TypeScript, and modern web technologies, with experience in performance improvements.",
+        "description": "Front-End Developer working with React, Next.js, TypeScript, and Astro, with experience in web performance optimization and internationalization.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "EG"
+        },
+        "knowsAbout": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Astro",
+          "JavaScript",
+          "Tailwind CSS",
+          "Web Performance",
+          "Internationalization"
+        ],
         "sameAs": [
           "https://github.com/PeterSadek",
           "https://www.linkedin.com/in/peter-sadek-9317611b3/"
@@ -126,11 +141,12 @@
             <a href="mailto:peter_sadek@outlook.com" class="button white contactBtn">Contact Me</a>
           </div>
           <div class="social-links">
-            <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer" id="github-link">
+            <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer" id="github-link"
+              aria-label="Peter Sadek on GitHub">
               <img src="./imgs/github.png" alt="GitHub Logo" width="48" />
             </a>
             <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer"
-              id="linkedin-link">
+              id="linkedin-link" aria-label="Peter Sadek on LinkedIn">
               <img src="./imgs/linkedin.png" alt="LinkedIn Logo" width="48" />
             </a>
           </div>
@@ -372,8 +388,10 @@
       </p>
       <div class="projects-container">
         <article class="project" data-animate>
-          <a href="https://dbinvesting.com/" target="_blank" rel="noopener noreferrer">
-            <img src="./imgs/db-investing-main-website.webp" alt="DB Investing Platform" width="100%" onerror="
+          <a href="https://dbinvesting.com/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit DB Investing website">
+            <img src="./imgs/db-investing-main-website.webp" alt="DB Investing Platform" width="100%" loading="lazy"
+              onerror="
                   this.style.background =
                     'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
                   this.style.minHeight = '300px';
@@ -392,8 +410,9 @@
               information, FAQ and legal sections, and marketing analytics.
             </p>
             <div class="demo-links">
-              <a href="https://dbinvesting.com/en/" target="_blank" rel="noopener noreferrer"><img src="./imgs/web.png"
-                  alt="DB Investing Live" width="30" class="invertedImg" /></a>
+              <a href="https://dbinvesting.com/en/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open DB Investing live site"><img src="./imgs/web.png"
+                  alt="DB Investing Live" width="30" class="invertedImg" loading="lazy" /></a>
             </div>
           </div>
         </article>
@@ -444,8 +463,9 @@
           </article> -->
 
         <article class="project" data-animate>
-          <a href="https://secure.dbinvesting.com/" target="_blank" rel="noopener noreferrer">
-            <img src="./imgs/db-investing-client-zone.webp" alt="Client Zone" width="100%" onerror="
+          <a href="https://secure.dbinvesting.com/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit Client Zone Customer Portal">
+            <img src="./imgs/db-investing-client-zone.webp" alt="Client Zone" width="100%" loading="lazy" onerror="
                   this.style.background =
                     'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
                   this.style.minHeight = '300px';
@@ -466,8 +486,9 @@
               architecture.
             </p>
             <div class="demo-links">
-              <a href="https://secure.dbinvesting.com/" target="_blank" rel="noopener noreferrer"><img
-                  src="./imgs/web.png" alt="Client Zone Live" width="30" class="invertedImg" /></a>
+              <a href="https://secure.dbinvesting.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open Client Zone live site"><img
+                  src="./imgs/web.png" alt="Client Zone Live" width="30" class="invertedImg" loading="lazy" /></a>
             </div>
           </div>
         </article>
@@ -617,8 +638,9 @@
 
 
         <article class="project" data-animate>
-          <a href="https://audiotherapy.app/" target="_blank" rel="noopener noreferrer">
-            <img src="./imgs/audiotherapy.webp" alt="Audiotherapy" width="100%" onerror="
+          <a href="https://audiotherapy.app/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit Audiotherapy web app">
+            <img src="./imgs/audiotherapy.webp" alt="Audiotherapy" width="100%" loading="lazy" onerror="
                   this.style.background =
                     'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
                   this.style.minHeight = '300px';
@@ -641,15 +663,17 @@
               <span class="tech">Shadcn/UI</span>.
             </p>
             <div class="demo-links">
-              <a href="https://audiotherapy.app/" target="_blank" rel="noopener noreferrer"><img src="./imgs/web.png"
-                  alt="Audiotherapy Live" width="30" class="invertedImg" /></a>
+              <a href="https://audiotherapy.app/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open Audiotherapy live app"><img src="./imgs/web.png"
+                  alt="Audiotherapy Live" width="30" class="invertedImg" loading="lazy" /></a>
             </div>
           </div>
         </article>
 
         <article class="project" data-animate>
-          <a href=" https://ta7wesha.com/en/" target="_blank" rel="noopener noreferrer">
-            <img src="./imgs/ta7wesha.webp" alt="Ta7wesha" width="100%" onerror="
+          <a href="https://ta7wesha.com/en/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit Ta7wesha financial dashboard">
+            <img src="./imgs/ta7wesha.webp" alt="Ta7wesha" width="100%" loading="lazy" onerror="
                   this.style.background =
                     'linear-gradient(135deg, #fbbf24 0%, #d97706 100%)';
                   this.style.minHeight = '300px';
@@ -672,8 +696,9 @@
             </p>
 
             <div class="demo-links">
-              <a href="https://ta7wesha.com/en/" target="_blank" rel="noopener noreferrer"><img src="./imgs/web.png"
-                  alt="Ta7wesha Live" width="30" class="invertedImg" /></a>
+              <a href="https://ta7wesha.com/en/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open Ta7wesha live site"><img src="./imgs/web.png"
+                  alt="Ta7wesha Live" width="30" class="invertedImg" loading="lazy" /></a>
               <!-- <a href="https://github.com/PeterSadek/richsoon" target="_blank" rel="noopener noreferrer"><img
               src="./imgs/github.png" alt="Ta7wesha's Repo" width="30" class="invertedImg" /></a> -->
             </div>
@@ -681,8 +706,9 @@
         </article>
 
         <article class="project" data-animate>
-          <a href="https://reserve-mate.vercel.app/" target="_blank" rel="noopener noreferrer">
-            <img src="./imgs/reserve-mate.webp" alt="Reserve Mate" width="100%" /></a>
+          <a href="https://reserve-mate.vercel.app/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit Reserve Mate web app">
+            <img src="./imgs/reserve-mate.webp" alt="Reserve Mate" width="100%" loading="lazy" /></a>
 
           <div class="project-content">
             <h3>Reserve Mate</h3>
@@ -696,17 +722,20 @@
               foundation in full-stack flow design and responsive UX.
             </p>
             <div class="demo-links">
-              <a href="https://reserve-mate.vercel.app/" target="_blank" rel="noopener noreferrer"><img
-                  src="./imgs/web.png" alt="Reserve Mate Live" width="30" class="invertedImg" /></a>
-              <a href="https://github.com/PeterSadek/Reserve-Mate" target="_blank" rel="noopener noreferrer"><img
-                  src="./imgs/github.png" alt="Reserve Mate's Repo" width="30" class="invertedImg" /></a>
+              <a href="https://reserve-mate.vercel.app/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open Reserve Mate live app"><img
+                  src="./imgs/web.png" alt="Reserve Mate Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://github.com/PeterSadek/Reserve-Mate" target="_blank" rel="noopener noreferrer"
+                aria-label="View Reserve Mate on GitHub"><img
+                  src="./imgs/github.png" alt="Reserve Mate's Repo" width="30" class="invertedImg" loading="lazy" /></a>
             </div>
           </div>
         </article>
 
         <article class="project" data-animate>
-          <a href="https://game-hub-two-kappa.vercel.app/" target="_blank" rel="noopener noreferrer"><img
-              src="./imgs/game-hub.webp" alt="Game Hub" width="100%" /></a>
+          <a href="https://game-hub-two-kappa.vercel.app/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit Game Hub web app"><img
+              src="./imgs/game-hub.webp" alt="Game Hub" width="100%" loading="lazy" /></a>
 
           <div class="project-content">
             <h3>Game Hub</h3>
@@ -720,10 +749,12 @@
               reusable hooks, and TypeScript-first implementation.
             </p>
             <div class="demo-links">
-              <a href="https://game-hub-two-kappa.vercel.app/" target="_blank" rel="noopener noreferrer"><img
-                  src="./imgs/web.png" alt="Game Hub Live" width="30" class="invertedImg" /></a>
-              <a href="https://github.com/PeterSadek/game-hub" target="_blank" rel="noopener noreferrer"><img
-                  src="./imgs/github.png" alt="Game Hub's Repo" width="30" class="invertedImg" /></a>
+              <a href="https://game-hub-two-kappa.vercel.app/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open Game Hub live app"><img
+                  src="./imgs/web.png" alt="Game Hub Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://github.com/PeterSadek/game-hub" target="_blank" rel="noopener noreferrer"
+                aria-label="View Game Hub on GitHub"><img
+                  src="./imgs/github.png" alt="Game Hub's Repo" width="30" class="invertedImg" loading="lazy" /></a>
             </div>
           </div>
         </article>
@@ -816,8 +847,9 @@
           </article> -->
 
         <article class="project" data-animate>
-          <a href="https://meals-app-sage-one.vercel.app/" target="_blank" rel="noopener noreferrer"><img
-              src="./imgs/react-meals.webp" alt="ReactMeals" width="100%" /></a>
+          <a href="https://meals-app-sage-one.vercel.app/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit ReactMeals web app"><img
+              src="./imgs/react-meals.webp" alt="ReactMeals" width="100%" loading="lazy" /></a>
 
           <div class="project-content">
             <h3>ReactMeals</h3>
@@ -830,10 +862,12 @@
               with real-time UI updates.
             </p>
             <div class="demo-links">
-              <a href="https://meals-app-sage-one.vercel.app/" target="_blank" rel="noopener noreferrer"><img
-                  src="./imgs/web.png" alt="ReactMeals Live" width="30" class="invertedImg" /></a>
-              <a href="https://github.com/PeterSadek/meals-app" target="_blank" rel="noopener noreferrer"><img
-                  src="./imgs/github.png" alt="ReactMeals's Repo" width="30" class="invertedImg" /></a>
+              <a href="https://meals-app-sage-one.vercel.app/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open ReactMeals live app"><img
+                  src="./imgs/web.png" alt="ReactMeals Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://github.com/PeterSadek/meals-app" target="_blank" rel="noopener noreferrer"
+                aria-label="View ReactMeals on GitHub"><img
+                  src="./imgs/github.png" alt="ReactMeals's Repo" width="30" class="invertedImg" loading="lazy" /></a>
             </div>
           </div>
         </article>
@@ -950,14 +984,16 @@
         Building intuitive, pixel-perfect experiences.
       </p>
       <div>
-        <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer">
-          <img src="./imgs/github.png" alt="GitHub Logo" width="48" class="invertedImg" />
+        <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer"
+          aria-label="Peter Sadek on GitHub">
+          <img src="./imgs/github.png" alt="GitHub Logo" width="48" class="invertedImg" loading="lazy" />
         </a>
-        <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer">
-          <img src="./imgs/linkedin.png" alt="LinkedIn Logo" width="52" class="invertedImg" />
+        <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer"
+          aria-label="Peter Sadek on LinkedIn">
+          <img src="./imgs/linkedin.png" alt="LinkedIn Logo" width="52" class="invertedImg" loading="lazy" />
         </a>
-        <a href="mailto:Peter_Sadek@outlook.com">
-          <img src="./imgs/email.png" alt="Email Logo" width="48" class="invertedImg" />
+        <a href="mailto:Peter_Sadek@outlook.com" aria-label="Email Peter Sadek">
+          <img src="./imgs/email.png" alt="Email Logo" width="48" class="invertedImg" loading="lazy" />
         </a>
       </div>
     </div>
