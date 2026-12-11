@@ -140,14 +140,14 @@ header {
                 }
 
                 @media (max-width: 768px) {
-                    width: 40px;
-                    height: 30px;
+                    width: 46px;
+                    height: 34px;
                     margin-right: 10px;
                 }
 
-                @media (max-width: 400px) {
-                    width: 34px;
-                    height: 26px;
+                @media (max-width: 360px) {
+                    width: 38px;
+                    height: 28px;
                     margin-right: 8px;
                 }
             }
@@ -166,11 +166,11 @@ header {
                     letter-spacing: 0.02em;
 
                     @media (max-width: 768px) {
-                        font-size: 17px;
+                        font-size: 19px;
                     }
 
-                    @media (max-width: 400px) {
-                        font-size: 15px;
+                    @media (max-width: 360px) {
+                        font-size: 16px;
                     }
                 }
 
@@ -182,8 +182,8 @@ header {
                     color: var(--base);
                     margin-top: 2px;
 
-                    @media (max-width: 400px) {
-                        font-size: 9px;
+                    @media (max-width: 360px) {
+                        font-size: 10px;
                         letter-spacing: 0.1em;
                     }
                 }
@@ -240,17 +240,17 @@ header {
                     display: inline-flex;
                     align-items: center;
                     position: absolute;
-                    top: 16px;
+                    top: 13px;
                     right: 8px;
 
                     svg {
-                        width: 32px;
-                        height: 32px;
+                        width: 36px;
+                        height: 36px;
                     }
                 }
 
-                @media (max-width: 400px) {
-                    top: 13px;
+                @media (max-width: 360px) {
+                    top: 11px;
                 }
             }
         }
@@ -378,6 +378,8 @@ h1 {
 
     @media (max-width: 1024px) {
         flex-direction: column;
+        margin-top: 16px;
+        padding-top: 0;
     }
 
     .hero-blue {
@@ -875,16 +877,16 @@ footer {
 
     @media (max-width: 768px) {
         position: absolute;
-        top: 18px;
-        right: 52px;
-        width: 1.75rem;
+        top: 15px;
+        right: 54px;
+        width: 2.05rem;
         margin-left: 0;
         order: 99;
     }
 
-    @media (max-width: 400px) {
-        top: 15px;
-        right: 48px;
+    @media (max-width: 360px) {
+        top: 13px;
+        right: 50px;
     }
 
     @media (min-width:769px) {
