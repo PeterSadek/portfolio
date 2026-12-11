@@ -110,6 +110,10 @@ header {
             font-weight: 600;
             color: var(--base-800);
 
+            &:hover {
+                text-decoration: none;
+            }
+
             @media (max-width:768px) {
                 align-self: flex-start;
             }
@@ -119,37 +123,69 @@ header {
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                background-color: var(--base-800);
-                color: var(--base-100);
-                width: 64px;
-                height: 64px;
-                border-radius: 50%;
-                margin-right: 10px;
-                font-size: 32px;
+                color: var(--base-800);
+                width: 48px;
+                height: 36px;
+                margin-right: 12px;
+                flex-shrink: 0;
+
+                svg {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                }
+
+                .logo-accent {
+                    fill: var(--blue);
+                }
 
                 @media (max-width: 768px) {
-                    width: 44px;
-                    height: 44px;
-                    font-size: 22px;
+                    width: 40px;
+                    height: 30px;
+                    margin-right: 10px;
                 }
 
                 @media (max-width: 400px) {
-                    width: 38px;
-                    height: 38px;
-                    font-size: 18px;
+                    width: 34px;
+                    height: 26px;
                     margin-right: 8px;
                 }
             }
 
             .logo-text {
                 flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+                line-height: 1.15;
 
-                @media (max-width: 768px) {
-                    font-size: 18px;
+                .logo-name {
+                    font-size: 20px;
+                    font-weight: 700;
+                    letter-spacing: 0.02em;
+
+                    @media (max-width: 768px) {
+                        font-size: 17px;
+                    }
+
+                    @media (max-width: 400px) {
+                        font-size: 15px;
+                    }
                 }
 
-                @media (max-width: 400px) {
-                    font-size: 16px;
+                .logo-role {
+                    font-size: 11px;
+                    font-weight: 500;
+                    letter-spacing: 0.14em;
+                    text-transform: uppercase;
+                    color: var(--base);
+                    margin-top: 2px;
+
+                    @media (max-width: 400px) {
+                        font-size: 9px;
+                        letter-spacing: 0.1em;
+                    }
                 }
             }
         }
@@ -732,7 +768,7 @@ footer {
             color: var(--base-800);
 
             &:hover {
-                text-decoration: underline;
+                text-decoration: none;
             }
 
             @media (max-width:768px) {
@@ -747,18 +783,45 @@ footer {
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                background-color: var(--base-800);
-                color: var(--base-100);
-                width: 64px;
-                height: 64px;
-                border-radius: 50%;
-                margin-right: 10px;
-                font-size: 32px;
+                color: var(--base-800);
+                width: 46px;
+                height: 34px;
+                margin-right: 12px;
+                flex-shrink: 0;
 
+                svg {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                }
+
+                .logo-accent {
+                    fill: var(--blue);
+                }
             }
 
             .logo-text {
                 flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+                line-height: 1.15;
+
+                .logo-name {
+                    font-size: 18px;
+                    font-weight: 700;
+                    letter-spacing: 0.02em;
+                }
+
+                .logo-role {
+                    font-size: 10px;
+                    font-weight: 500;
+                    letter-spacing: 0.14em;
+                    text-transform: uppercase;
+                    color: var(--base);
+                    margin-top: 2px;
+                }
             }
         }
 
