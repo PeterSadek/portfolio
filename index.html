@@ -99,17 +99,24 @@
       </a>
       <nav>
         <ul id="menu">
-          <li><a href="#">Home</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="/articles/">Articles</a></li>
           <li>
             <a class="button" href="mailto:peter_sadek@outlook.com">Contact Me</a>
           </li>
         </ul>
-        <div id="darkModeToggle">
-          <img src="./imgs/moon.png" alt="Moon icon" class="modeIcon moon" width="100%" />
-          <img src="./imgs/sun.png" alt="Moon icon" class="modeIcon sun" width="100%" />
-        </div>
+        <button type="button" id="darkModeToggle" title="Toggle color theme" aria-label="Toggle color theme">
+          <svg class="modeIcon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="modeIcon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
         <a class="mobile-toggle" href="#" onclick="toggleMobileMenu(event)" title="Open navigation menu"
           aria-label="Open navigation menu">
           <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
@@ -142,30 +149,53 @@
           </div>
           <div class="social-links">
             <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer" id="github-link"
-              aria-label="Peter Sadek on GitHub">
-              <img src="./imgs/github.png" alt="GitHub Logo" width="48" />
+              class="icon-btn" aria-label="Peter Sadek on GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
             </a>
             <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer"
-              id="linkedin-link" aria-label="Peter Sadek on LinkedIn">
-              <img src="./imgs/linkedin.png" alt="LinkedIn Logo" width="48" />
+              id="linkedin-link" class="icon-btn" aria-label="Peter Sadek on LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
             </a>
           </div>
           <div class="contacts">
             <div class="contact">
               <a href="mailto:Peter_Sadek@outlook.com">
-                <img src="./imgs/email.png" alt="Email Logo" width="40" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
                 <span>Peter_Sadek@outlook.com</span>
               </a>
             </div>
             <div class="contact">
               <a href="tel:+20 1202367698">
-                <img src="./imgs/phone.png" alt="Phone Logo" width="40" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
                 <span>(+20) 1202367698</span>
               </a>
             </div>
             <div class="contact">
               <a href="https://maps.app.goo.gl/5bJarrh172Tn9e1u6" target="_blank" rel="noopener noreferrer">
-                <img src="./imgs/location-pin.png" alt="Location Icon" width="40" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
                 <span>Egypt</span>
               </a>
             </div>
@@ -410,9 +440,15 @@
               information, FAQ and legal sections, and marketing analytics.
             </p>
             <div class="demo-links">
-              <a href="https://dbinvesting.com/en/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open DB Investing live site"><img src="./imgs/web.png"
-                  alt="DB Investing Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://dbinvesting.com/en/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="Open DB Investing live site">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </a>
             </div>
           </div>
         </article>
@@ -486,9 +522,15 @@
               architecture.
             </p>
             <div class="demo-links">
-              <a href="https://secure.dbinvesting.com/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open Client Zone live site"><img
-                  src="./imgs/web.png" alt="Client Zone Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://secure.dbinvesting.com/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="Open Client Zone live site">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </a>
             </div>
           </div>
         </article>
@@ -663,9 +705,15 @@
               <span class="tech">Shadcn/UI</span>.
             </p>
             <div class="demo-links">
-              <a href="https://audiotherapy.app/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open Audiotherapy live app"><img src="./imgs/web.png"
-                  alt="Audiotherapy Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://audiotherapy.app/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="Open Audiotherapy live app">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </a>
             </div>
           </div>
         </article>
@@ -696,9 +744,15 @@
             </p>
 
             <div class="demo-links">
-              <a href="https://ta7wesha.com/en/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open Ta7wesha live site"><img src="./imgs/web.png"
-                  alt="Ta7wesha Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://ta7wesha.com/en/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="Open Ta7wesha live site">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </a>
               <!-- <a href="https://github.com/PeterSadek/richsoon" target="_blank" rel="noopener noreferrer"><img
               src="./imgs/github.png" alt="Ta7wesha's Repo" width="30" class="invertedImg" /></a> -->
             </div>
@@ -722,12 +776,24 @@
               foundation in full-stack flow design and responsive UX.
             </p>
             <div class="demo-links">
-              <a href="https://reserve-mate.vercel.app/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open Reserve Mate live app"><img
-                  src="./imgs/web.png" alt="Reserve Mate Live" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://reserve-mate.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="Open Reserve Mate live app">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </a>
               <a href="https://github.com/PeterSadek/Reserve-Mate" target="_blank" rel="noopener noreferrer"
-                aria-label="View Reserve Mate on GitHub"><img
-                  src="./imgs/github.png" alt="Reserve Mate's Repo" width="30" class="invertedImg" loading="lazy" /></a>
+                class="icon-btn" aria-label="View Reserve Mate on GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </a>
             </div>
           </div>
         </article>
@@ -749,12 +815,24 @@
               reusable hooks, and TypeScript-first implementation.
             </p>
             <div class="demo-links">
-              <a href="https://game-hub-two-kappa.vercel.app/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open Game Hub live app"><img
-                  src="./imgs/web.png" alt="Game Hub Live" width="30" class="invertedImg" loading="lazy" /></a>
-              <a href="https://github.com/PeterSadek/game-hub" target="_blank" rel="noopener noreferrer"
-                aria-label="View Game Hub on GitHub"><img
-                  src="./imgs/github.png" alt="Game Hub's Repo" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://game-hub-two-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="Open Game Hub live app">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </a>
+              <a href="https://github.com/PeterSadek/game-hub" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="View Game Hub on GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </a>
             </div>
           </div>
         </article>
@@ -862,12 +940,24 @@
               with real-time UI updates.
             </p>
             <div class="demo-links">
-              <a href="https://meals-app-sage-one.vercel.app/" target="_blank" rel="noopener noreferrer"
-                aria-label="Open ReactMeals live app"><img
-                  src="./imgs/web.png" alt="ReactMeals Live" width="30" class="invertedImg" loading="lazy" /></a>
-              <a href="https://github.com/PeterSadek/meals-app" target="_blank" rel="noopener noreferrer"
-                aria-label="View ReactMeals on GitHub"><img
-                  src="./imgs/github.png" alt="ReactMeals's Repo" width="30" class="invertedImg" loading="lazy" /></a>
+              <a href="https://meals-app-sage-one.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="Open ReactMeals live app">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+              </a>
+              <a href="https://github.com/PeterSadek/meals-app" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                aria-label="View ReactMeals on GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </a>
             </div>
           </div>
         </article>
@@ -913,6 +1003,71 @@
               </div>
             </div>
           </article> -->
+      </div>
+    </section>
+
+    <section id="articles" class="writing container">
+      <h2>
+        <small>Writing</small>
+        Technical Articles
+      </h2>
+      <p class="section-intro">
+        Engineering notes on AI integrations, front-end performance, and multilingual RTL architecture.
+      </p>
+      <div class="articles-grid">
+        <article class="article-card" data-animate>
+          <div class="article-card-meta">December 11, 2026 &middot; 5 min read</div>
+          <h3>
+            <a href="/articles/gemini-groq-fallback-chatbot.html">
+              Building a Resilient Portfolio AI Chatbot with Gemini (@google/genai) and Groq Fallback
+            </a>
+          </h3>
+          <p>
+            How this portfolio runs a serverless AI assistant with <code>@google/genai</code>, automatic Groq failover, and DOM-synced context.
+          </p>
+          <div class="article-tags">
+            <span>@google/genai</span>
+            <span>Groq</span>
+            <span>Vercel</span>
+          </div>
+        </article>
+
+        <article class="article-card" data-animate>
+          <div class="article-card-meta">December 11, 2026 &middot; 5 min read</div>
+          <h3>
+            <a href="/articles/frontend-performance-core-web-vitals.html">
+              Front-End Performance Optimization: WebP, Lazy Loading &amp; Core Web Vitals
+            </a>
+          </h3>
+          <p>
+            Practical steps for hitting LCP, INP, and CLS targets with WebP assets, selective lazy loading, and composited CSS motion.
+          </p>
+          <div class="article-tags">
+            <span>Core Web Vitals</span>
+            <span>WebP</span>
+            <span>Performance</span>
+          </div>
+        </article>
+
+        <article class="article-card" data-animate>
+          <div class="article-card-meta">December 11, 2026 &middot; 6 min read</div>
+          <h3>
+            <a href="/articles/multilingual-rtl-astro-nextjs.html">
+              Building Multilingual &amp; RTL Web Apps in Astro and Next.js (next-intl)
+            </a>
+          </h3>
+          <p>
+            Structuring locale routing, dynamic <code>dir="rtl"</code> attributes, and CSS logical properties across Astro and Next.js App Router.
+          </p>
+          <div class="article-tags">
+            <span>Astro i18n</span>
+            <span>next-intl</span>
+            <span>RTL</span>
+          </div>
+        </article>
+      </div>
+      <div class="writing-footer">
+        <a class="button" href="/articles/">View All Articles</a>
       </div>
     </section>
 
@@ -983,17 +1138,31 @@
       <p class="footer-tagline">
         Building intuitive, pixel-perfect experiences.
       </p>
-      <div>
-        <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer"
+      <div class="footer-socials">
+        <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer" class="icon-btn"
           aria-label="Peter Sadek on GitHub">
-          <img src="./imgs/github.png" alt="GitHub Logo" width="48" class="invertedImg" loading="lazy" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
         </a>
         <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer"
-          aria-label="Peter Sadek on LinkedIn">
-          <img src="./imgs/linkedin.png" alt="LinkedIn Logo" width="52" class="invertedImg" loading="lazy" />
+          class="icon-btn" aria-label="Peter Sadek on LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect width="4" height="12" x="2" y="9" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
         </a>
-        <a href="mailto:Peter_Sadek@outlook.com" aria-label="Email Peter Sadek">
-          <img src="./imgs/email.png" alt="Email Logo" width="48" class="invertedImg" loading="lazy" />
+        <a href="mailto:Peter_Sadek@outlook.com" class="icon-btn" aria-label="Email Peter Sadek">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
         </a>
       </div>
     </div>

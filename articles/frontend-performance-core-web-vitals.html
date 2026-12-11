@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Front-End Performance Optimization: WebP, Lazy Loading &amp; Core Web Vitals | Peter Sadek</title>
+  <meta name="description"
+    content="Practical guide to Core Web Vitals (LCP, INP, CLS), WebP image delivery, safe native lazy loading, and GPU-composited animations in modern React, Next.js, and Astro web apps." />
+  <meta name="author" content="Peter Sadek" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Social media card -->
+  <meta property="og:title"
+    content="Front-End Performance Optimization: WebP, Lazy Loading &amp; Core Web Vitals" />
+  <meta property="og:description"
+    content="How Core Web Vitals thresholds, WebP images, selective lazy loading, and composited CSS animations improve real-user loading and stability." />
+  <meta property="og:image" content="https://petersadek.dev/imgs/og-peter-new.png" />
+  <meta property="og:image:alt" content="Peter Sadek Portfolio Preview" />
+  <meta property="og:url" content="https://petersadek.dev/articles/frontend-performance-core-web-vitals.html" />
+  <meta property="og:site_name" content="Peter Sadek Portfolio" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title"
+    content="Front-End Performance Optimization: WebP, Lazy Loading &amp; Core Web Vitals" />
+  <meta name="twitter:description"
+    content="How Core Web Vitals thresholds, WebP images, selective lazy loading, and composited CSS animations improve real-user loading and stability." />
+  <meta name="twitter:image" content="https://petersadek.dev/imgs/og-peter-new.png" />
+  <meta name="twitter:image:alt" content="Peter Sadek Portfolio Preview" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../scripts.js" defer></script>
+  <link rel="icon" href="../imgs/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="canonical" href="https://petersadek.dev/articles/frontend-performance-core-web-vitals.html" />
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Front-End Performance Optimization: WebP, Lazy Loading & Core Web Vitals",
+        "description": "Practical guide to Core Web Vitals (LCP, INP, CLS), WebP image delivery, safe native lazy loading, and GPU-composited animations.",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "author": {
+          "@type": "Person",
+          "name": "Peter Sadek",
+          "url": "https://petersadek.dev/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Peter Sadek",
+          "url": "https://petersadek.dev/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://petersadek.dev/articles/frontend-performance-core-web-vitals.html"
+        },
+        "image": "https://petersadek.dev/imgs/og-peter-new.png",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://petersadek.dev/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Articles",
+              "item": "https://petersadek.dev/articles/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Front-End Performance & Core Web Vitals",
+              "item": "https://petersadek.dev/articles/frontend-performance-core-web-vitals.html"
+            }
+          ]
+        }
+      }
+    </script>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a class="logo-holder" href="/">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 2 4 H 17 C 23.6 4 28 8.4 28 14.5 C 28 20.6 23.6 25 17 25 H 7 V 36 H 2 V 20 H 16.5 C 20.4 20 23 17.7 23 14.5 C 23 11.3 20.4 9 16.5 9 H 2 Z"
+              fill="currentColor" />
+            <path d="M 45 4 H 50.5 L 31 36 H 25.5 Z" fill="currentColor" />
+            <rect x="37" y="31" width="17" height="5" class="logo-accent" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Peter Sadek</span>
+          <span class="logo-role">Front-End Developer</span>
+        </div>
+      </a>
+      <nav>
+        <ul id="menu">
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li>
+            <a class="button" href="mailto:peter_sadek@outlook.com">Contact Me</a>
+          </li>
+        </ul>
+        <button type="button" id="darkModeToggle" title="Toggle color theme" aria-label="Toggle color theme">
+          <svg class="modeIcon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="modeIcon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a class="mobile-toggle" href="#" onclick="toggleMobileMenu(event)" title="Open navigation menu"
+          aria-label="Open navigation menu">
+          <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            width="48" height="48" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-page container">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/articles/">Articles</a>
+        <span aria-hidden="true">/</span>
+        <span>Front-End Performance &amp; Core Web Vitals</span>
+      </nav>
+
+      <header class="article-header">
+        <div class="article-meta">
+          <span>By Peter Sadek</span>
+          <span>Published December 11, 2026</span>
+          <span>5 min read</span>
+        </div>
+        <h1>Front-End Performance Optimization: WebP, Lazy Loading &amp; Core Web Vitals</h1>
+        <p class="article-lead">
+          A practical checklist for hitting Google's Core Web Vitals thresholds in content-heavy React, Next.js, and Astro sites using WebP assets, selective lazy loading, and composited CSS motion.
+        </p>
+        <div class="article-tags">
+          <span>Core Web Vitals</span>
+          <span>WebP</span>
+          <span>Lazy Loading</span>
+          <span>Astro &amp; Next.js</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <h2>Core Web Vitals: The Official Thresholds</h2>
+        <p>
+          Per <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">web.dev</a>, Google evaluates page experience using three Core Web Vitals measured at the <strong>75th percentile</strong> of real-user field visits:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>What It Measures</th>
+                <th>Good Threshold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LCP</strong> (Largest Contentful Paint)</td>
+                <td>Loading performance of the main visible content</td>
+                <td><code>&le; 2.5 seconds</code></td>
+              </tr>
+              <tr>
+                <td><strong>INP</strong> (Interaction to Next Paint)</td>
+                <td>Visual responsiveness across clicks, taps, and key presses</td>
+                <td><code>&le; 200 milliseconds</code></td>
+              </tr>
+              <tr>
+                <td><strong>CLS</strong> (Cumulative Layout Shift)</td>
+                <td>Visual stability and unexpected element movement</td>
+                <td><code>&le; 0.1</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          In production work across corporate and campaign websites at DB Investing (combining WebP image optimization, code splitting, lazy loading, and practical front-end cleanups), those fundamentals helped raise Lighthouse scores from the <code>65&ndash;75</code> range into <code>90&ndash;98</code>.
+        </p>
+
+        <h2>1. Prioritize the LCP Image, Lazy-Load Everything Below the Fold</h2>
+        <p>
+          One of the most common mistakes with native HTML lazy loading is applying <code>loading="lazy"</code> indiscriminately to every <code>&lt;img&gt;</code> on the page. According to <a href="https://web.dev/articles/browser-level-image-lazy-loading" target="_blank" rel="noopener noreferrer">web.dev's browser-level lazy-loading guidance</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading" target="_blank" rel="noopener noreferrer">MDN</a>, deferring above-the-fold hero images delays LCP because the browser waits for layout before scheduling the fetch.
+        </p>
+        <ul>
+          <li><strong>Above the fold (hero portrait / banner):</strong> Keep default eager loading, and consider <code>fetchpriority="high"</code> if the image is your LCP element (<a href="https://web.dev/articles/fetch-priority" target="_blank" rel="noopener noreferrer">Fetch Priority API</a>).</li>
+          <li><strong>Below the fold (project screenshots, secondary cards, footer icons):</strong> Use native <code>loading="lazy"</code> so the initial page load prioritizes critical assets first.</li>
+          <li><strong>Prevent CLS:</strong> Always reserve layout space via explicit <code>width</code> and <code>height</code> attributes or CSS aspect ratios so images don't push surrounding content down when they decode.</li>
+        </ul>
+
+        <pre><code>&lt;!-- Above the fold: eager (default) --&gt;
+&lt;img src="./imgs/peter-sadek.webp" alt="Peter Sadek" width="433" height="577" /&gt;
+
+&lt;!-- Below the fold: deferred until near the viewport --&gt;
+&lt;img src="./imgs/audiotherapy.webp" alt="Audiotherapy" width="1200" height="750" loading="lazy" /&gt;</code></pre>
+
+        <h2>2. Ship WebP Assets and Right-Size Media</h2>
+        <p>
+          Large uncompressed PNGs and JPEGs are usually the fastest way to blow past a 2.5-second LCP budget on mobile connections. Converting photography and UI screenshots to WebP (while keeping crisp SVG for icons, logos, and geometric marks) significantly reduces transfer weight without sacrificing visual clarity.
+        </p>
+        <p>
+          In frameworks like Next.js or Astro, built-in image components automate format negotiation and responsive sizing; in static HTML sites, exporting screenshots directly as right-sized WebP files achieves similar byte savings with zero runtime overhead.
+        </p>
+
+        <h2>3. Keep JavaScript Light and Animations on the GPU Compositor</h2>
+        <p>
+          INP (<code>&le; 200 ms</code>) suffers when heavy client-side JavaScript blocks the main thread during startup or interaction. Two reliable ways to protect main-thread responsiveness:
+        </p>
+        <ul>
+          <li><strong>Defer non-critical scripts:</strong> Load interactive scripts with <code>defer</code> (or route-level code splitting in React/Next.js) so HTML parsing and first paint aren't blocked.</li>
+          <li><strong>Avoid layout-thrashing animations:</strong> Animate <code>transform</code> (such as <code>translate3d</code>) and <code>opacity</code> rather than <code>left</code>, <code>top</code>, <code>width</code>, or <code>margin</code>.</li>
+        </ul>
+
+        <pre><code>@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}</code></pre>
+
+        <div class="article-callout">
+          <p>
+            <strong>Field data vs. lab scores:</strong> Lighthouse gives fast, reproducible lab diagnostics during development, while tools like Vercel Speed Insights capture real-user Core Web Vitals (LCP, INP, CLS) across actual visitor devices and network speeds.
+          </p>
+        </div>
+
+        <section class="article-references">
+          <h2>References</h2>
+          <ul>
+            <li><a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">web.dev: Web Vitals Overview &amp; Thresholds</a></li>
+            <li><a href="https://web.dev/articles/browser-level-image-lazy-loading" target="_blank" rel="noopener noreferrer">web.dev: Browser-Level Image Lazy Loading</a></li>
+            <li><a href="https://web.dev/articles/fetch-priority" target="_blank" rel="noopener noreferrer">web.dev: Optimizing Resource Loading with Fetch Priority</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading" target="_blank" rel="noopener noreferrer">MDN Web Docs: Lazy Loading</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <nav class="article-back-nav" aria-label="Article navigation">
+        <a href="/articles/">&larr; All Articles</a>
+        <a href="/">Back to Portfolio &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <a class="logo-holder" href="/">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 2 4 H 17 C 23.6 4 28 8.4 28 14.5 C 28 20.6 23.6 25 17 25 H 7 V 36 H 2 V 20 H 16.5 C 20.4 20 23 17.7 23 14.5 C 23 11.3 20.4 9 16.5 9 H 2 Z"
+              fill="currentColor" />
+            <path d="M 45 4 H 50.5 L 31 36 H 25.5 Z" fill="currentColor" />
+            <rect x="37" y="31" width="17" height="5" class="logo-accent" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Peter Sadek</span>
+          <span class="logo-role">Front-End Developer</span>
+        </div>
+      </a>
+      <p class="footer-tagline">
+        Building intuitive, pixel-perfect experiences.
+      </p>
+      <div class="footer-socials">
+        <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer" class="icon-btn"
+          aria-label="Peter Sadek on GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer"
+          class="icon-btn" aria-label="Peter Sadek on LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect width="4" height="12" x="2" y="9" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href="mailto:Peter_Sadek@outlook.com" class="icon-btn" aria-label="Email Peter Sadek">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+
+</html>

@@ -5,18 +5,18 @@ function toggleMobileMenu(event) {
 
 const darkModeToggle = document.getElementById("darkModeToggle");
 const body = document.body;
-const iconMoon = darkModeToggle.querySelector(".moon");
-const iconSun = darkModeToggle.querySelector(".sun");
+const iconMoon = darkModeToggle ? darkModeToggle.querySelector(".moon") : null;
+const iconSun = darkModeToggle ? darkModeToggle.querySelector(".sun") : null;
 
 function setTheme(theme) {
   if (theme === "dark") {
     body.classList.add("dark-mode");
-    iconMoon.classList.remove("active");
-    iconSun.classList.add("active");
+    if (iconMoon) iconMoon.classList.remove("active");
+    if (iconSun) iconSun.classList.add("active");
   } else {
     body.classList.remove("dark-mode");
-    iconSun.classList.remove("active");
-    iconMoon.classList.add("active");
+    if (iconSun) iconSun.classList.remove("active");
+    if (iconMoon) iconMoon.classList.add("active");
   }
   localStorage.setItem("theme", theme);
 }
@@ -33,13 +33,15 @@ if (savedTheme) {
   setTheme("light");
 }
 
-darkModeToggle.addEventListener("click", () => {
-  if (body.classList.contains("dark-mode")) {
-    setTheme("light");
-  } else {
-    setTheme("dark");
-  }
-});
+if (darkModeToggle) {
+  darkModeToggle.addEventListener("click", () => {
+    if (body.classList.contains("dark-mode")) {
+      setTheme("light");
+    } else {
+      setTheme("dark");
+    }
+  });
+}
 
 // Header scroll logic
 const header = document.querySelector("header");
@@ -86,6 +88,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeButton = document.getElementById("close-button");
   const chatBoxWidget = document.getElementById("chat-box-widget");
   const chatLogArea = document.getElementById("chat-log-area");
+
+  if (!chatbotToggleButton || !closeButton || !chatBoxWidget || !chatLogArea) {
+    return;
+  }
 
   // Toggle chatbot visibility
   const toggleChatbot = () => {

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a Resilient Portfolio AI Chatbot with Gemini (@google/genai) and Groq Fallback | Peter Sadek</title>
+  <meta name="description"
+    content="How this portfolio implements a zero-database AI assistant using a Vercel serverless function, Google's @google/genai SDK (gemini-3.5-flash-lite), and an automatic Groq fallback (openai/gpt-oss-20b)." />
+  <meta name="author" content="Peter Sadek" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Social media card -->
+  <meta property="og:title"
+    content="Building a Resilient Portfolio AI Chatbot with Gemini (@google/genai) and Groq Fallback" />
+  <meta property="og:description"
+    content="A code-level look at migrating from @google/generative-ai to @google/genai, pairing Gemini with a Groq fallback, and building prompts directly from live DOM content." />
+  <meta property="og:image" content="https://petersadek.dev/imgs/og-peter-new.png" />
+  <meta property="og:image:alt" content="Peter Sadek Portfolio Preview" />
+  <meta property="og:url" content="https://petersadek.dev/articles/gemini-groq-fallback-chatbot.html" />
+  <meta property="og:site_name" content="Peter Sadek Portfolio" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title"
+    content="Building a Resilient Portfolio AI Chatbot with Gemini (@google/genai) and Groq Fallback" />
+  <meta name="twitter:description"
+    content="A code-level look at migrating from @google/generative-ai to @google/genai, pairing Gemini with a Groq fallback, and building prompts directly from live DOM content." />
+  <meta name="twitter:image" content="https://petersadek.dev/imgs/og-peter-new.png" />
+  <meta name="twitter:image:alt" content="Peter Sadek Portfolio Preview" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../scripts.js" defer></script>
+  <link rel="icon" href="../imgs/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="canonical" href="https://petersadek.dev/articles/gemini-groq-fallback-chatbot.html" />
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Building a Resilient Portfolio AI Chatbot with Gemini (@google/genai) and Groq Fallback",
+        "description": "How this portfolio implements a zero-database AI assistant using a Vercel serverless function, Google's @google/genai SDK, and an automatic Groq fallback.",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "author": {
+          "@type": "Person",
+          "name": "Peter Sadek",
+          "url": "https://petersadek.dev/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Peter Sadek",
+          "url": "https://petersadek.dev/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://petersadek.dev/articles/gemini-groq-fallback-chatbot.html"
+        },
+        "image": "https://petersadek.dev/imgs/og-peter-new.png",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://petersadek.dev/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Articles",
+              "item": "https://petersadek.dev/articles/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Gemini & Groq Fallback Chatbot",
+              "item": "https://petersadek.dev/articles/gemini-groq-fallback-chatbot.html"
+            }
+          ]
+        }
+      }
+    </script>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a class="logo-holder" href="/">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 2 4 H 17 C 23.6 4 28 8.4 28 14.5 C 28 20.6 23.6 25 17 25 H 7 V 36 H 2 V 20 H 16.5 C 20.4 20 23 17.7 23 14.5 C 23 11.3 20.4 9 16.5 9 H 2 Z"
+              fill="currentColor" />
+            <path d="M 45 4 H 50.5 L 31 36 H 25.5 Z" fill="currentColor" />
+            <rect x="37" y="31" width="17" height="5" class="logo-accent" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Peter Sadek</span>
+          <span class="logo-role">Front-End Developer</span>
+        </div>
+      </a>
+      <nav>
+        <ul id="menu">
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li>
+            <a class="button" href="mailto:peter_sadek@outlook.com">Contact Me</a>
+          </li>
+        </ul>
+        <button type="button" id="darkModeToggle" title="Toggle color theme" aria-label="Toggle color theme">
+          <svg class="modeIcon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="modeIcon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a class="mobile-toggle" href="#" onclick="toggleMobileMenu(event)" title="Open navigation menu"
+          aria-label="Open navigation menu">
+          <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            width="48" height="48" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-page container">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/articles/">Articles</a>
+        <span aria-hidden="true">/</span>
+        <span>Gemini &amp; Groq Fallback Chatbot</span>
+      </nav>
+
+      <header class="article-header">
+        <div class="article-meta">
+          <span>By Peter Sadek</span>
+          <span>Published December 11, 2026</span>
+          <span>5 min read</span>
+        </div>
+        <h1>Building a Resilient Portfolio AI Chatbot with Gemini (@google/genai) and Groq Fallback</h1>
+        <p class="article-lead">
+          How this portfolio runs an interactive AI assistant on a static HTML site using a single Vercel Node.js serverless endpoint, Google's unified <code>@google/genai</code> SDK, and automatic failover to Groq.
+        </p>
+        <div class="article-tags">
+          <span>@google/genai</span>
+          <span>Groq Responses API</span>
+          <span>Vercel Functions</span>
+          <span>Vanilla JavaScript</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <h2>Why a Single Serverless Endpoint Works Well for a Static Portfolio</h2>
+        <p>
+          This portfolio is built with vanilla HTML, CSS, and JavaScript rather than a full-stack framework. To keep API keys private while avoiding a database or heavy backend, all chat requests go through a single Vercel serverless function at <code>/api/chat</code> (<a href="https://github.com/PeterSadek/portfolio" target="_blank" rel="noopener noreferrer">api/chat.js</a>).
+        </p>
+        <p>
+          Relying on a single AI provider in a public widget carries two risks: API keys can hit quota limits, and individual models can be deprecated or experience temporary demand spikes. Pairing a primary provider (Google Gemini) with an automatic secondary fallback (Groq) inside one <code>try/catch</code> block keeps the chat responsive without adding client-side complexity.
+        </p>
+
+        <h2>Migrating from @google/generative-ai to @google/genai</h2>
+        <p>
+          The endpoint originally used the legacy <code>@google/generative-ai</code> package and the <code>gemini-2.5-flash</code> model string. Because Google deprecated both the legacy SDK and <code>gemini-2.5-flash</code> (routing old model calls to <code>gemini-3.5-flash-lite</code>), updating to the unified <code>@google/genai</code> SDK keeps the integration current and explicit.
+        </p>
+        <p>
+          The updated SDK passes the model, prompt content, and system instructions in a single structured call:
+        </p>
+        <ul>
+          <li><strong>Initialization:</strong> <code>new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })</code></li>
+          <li><strong>Generation:</strong> <code>ai.models.generateContent({ model: "gemini-3.5-flash-lite", contents: userMessage, config: { systemInstruction: systemPrompt } })</code></li>
+          <li><strong>Response text:</strong> Read directly from <code>response.text</code> and validated before returning HTTP 200.</li>
+        </ul>
+
+        <h2>Serverless Handler with Automatic Groq Failover</h2>
+        <p>
+          If <code>GEMINI_API_KEY</code> is missing, the Gemini call throws, or <code>response.text</code> is empty, the <code>catch</code> block immediately falls back to Groq's OpenAI-compatible Responses API (<code>https://api.groq.com/openai/v1</code>) using the <code>openai</code> SDK and <code>openai/gpt-oss-20b</code>:
+        </p>
+
+        <pre><code>const { GoogleGenAI } = require("@google/genai");
+const OpenAI = require("openai");
+
+module.exports = async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ message: "Method Not Allowed" });
+  }
+
+  const { systemPrompt, userMessage } = req.body || {};
+
+  if (!systemPrompt || !userMessage) {
+    return res
+      .status(400)
+      .json({ message: "Missing required fields: systemPrompt, userMessage" });
+  }
+
+  const prompt = `${systemPrompt}\n\nUser Question: ${userMessage}`;
+
+  try {
+    if (!process.env.GEMINI_API_KEY) {
+      throw new Error("Missing GEMINI_API_KEY");
+    }
+
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const response = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: userMessage,
+      config: {
+        systemInstruction: systemPrompt,
+      },
+    });
+
+    const text = response.text;
+    if (!text) {
+      throw new Error("Empty response from Gemini API");
+    }
+
+    res.status(200).json({ text });
+  } catch (geminiError) {
+    console.error("Gemini API Error:", geminiError);
+
+    try {
+      if (!process.env.GROQ_API_KEY) {
+        throw new Error("Missing GROQ_API_KEY");
+      }
+
+      const groqClient = new OpenAI({
+        apiKey: process.env.GROQ_API_KEY,
+        baseURL: "https://api.groq.com/openai/v1",
+      });
+
+      const response = await groqClient.responses.create({
+        model: "openai/gpt-oss-20b",
+        input: prompt,
+      });
+
+      res.status(200).json({ text: response.output_text });
+    } catch (groqError) {
+      console.error("Groq API Error:", groqError);
+      res.status(500).json({ message: "Error from Gemini and Groq APIs." });
+    }
+  }
+};</code></pre>
+
+        <h2>Zero-Database Context: Reading from the Live DOM</h2>
+        <p>
+          Instead of duplicating portfolio data into a separate JSON file or vector store that goes stale every time you add a project, <code>scripts.js</code> reads the text content directly from the active page sections (<code>#hero</code>, <code>#skills</code>, <code>#experience</code>, and <code>#projects</code>) along with the GitHub, LinkedIn, and resume links:
+        </p>
+
+        <pre><code>const skillsList = document.querySelector("#skills")
+  ? document.querySelector("#skills").textContent
+  : "N/A";
+const workExperience = document.querySelector("#experience")
+  ? document.querySelector("#experience").textContent
+  : "N/A";
+const projects = document.querySelector("#projects")
+  ? document.querySelector("#projects").textContent
+  : "N/A";</code></pre>
+
+        <div class="article-callout">
+          <p>
+            <strong>UX detail:</strong> On floating chat widgets, mouse-wheel or touch scrolling inside the message list can accidentally scroll the main page once you reach the top or bottom of the conversation. Adding <code>overscroll-behavior: contain;</code> on the chat scroll container (<code>#chat-log-area</code>) stops scroll chaining cleanly with a single line of CSS.
+          </p>
+        </div>
+
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li>Keep SDKs and model IDs up to date: deprecated model strings can silently route to newer models or break without warning.</li>
+          <li>A simple <code>try/catch</code> fallback between two providers gives higher uptime than any single endpoint for minimal code.</li>
+          <li>For small static sites, building context from the live DOM keeps your assistant automatically synchronized with every HTML edit.</li>
+        </ul>
+
+        <section class="article-references">
+          <h2>References</h2>
+          <ul>
+            <li><a href="https://aistudio.google.com/docs/get-started" target="_blank" rel="noopener noreferrer">Google Gemini API Documentation (Quickstart)</a></li>
+            <li><a href="https://console.groq.com/docs/responses-api" target="_blank" rel="noopener noreferrer">Groq Documentation: Responses API</a></li>
+            <li><a href="https://vercel.com/docs/functions" target="_blank" rel="noopener noreferrer">Vercel Functions Documentation</a></li>
+            <li><a href="https://github.com/PeterSadek/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Repository on GitHub</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <nav class="article-back-nav" aria-label="Article navigation">
+        <a href="/articles/">&larr; All Articles</a>
+        <a href="/">Back to Portfolio &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <a class="logo-holder" href="/">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 2 4 H 17 C 23.6 4 28 8.4 28 14.5 C 28 20.6 23.6 25 17 25 H 7 V 36 H 2 V 20 H 16.5 C 20.4 20 23 17.7 23 14.5 C 23 11.3 20.4 9 16.5 9 H 2 Z"
+              fill="currentColor" />
+            <path d="M 45 4 H 50.5 L 31 36 H 25.5 Z" fill="currentColor" />
+            <rect x="37" y="31" width="17" height="5" class="logo-accent" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Peter Sadek</span>
+          <span class="logo-role">Front-End Developer</span>
+        </div>
+      </a>
+      <p class="footer-tagline">
+        Building intuitive, pixel-perfect experiences.
+      </p>
+      <div class="footer-socials">
+        <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer" class="icon-btn"
+          aria-label="Peter Sadek on GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer"
+          class="icon-btn" aria-label="Peter Sadek on LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect width="4" height="12" x="2" y="9" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href="mailto:Peter_Sadek@outlook.com" class="icon-btn" aria-label="Email Peter Sadek">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+
+</html>

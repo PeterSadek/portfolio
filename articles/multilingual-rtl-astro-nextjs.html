@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building Multilingual &amp; RTL Web Apps in Astro and Next.js (next-intl) | Peter Sadek</title>
+  <meta name="description"
+    content="How to structure multilingual routing, dynamic dir='rtl' attributes, and CSS logical properties in Astro i18n and Next.js App Router with next-intl." />
+  <meta name="author" content="Peter Sadek" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Social media card -->
+  <meta property="og:title"
+    content="Building Multilingual &amp; RTL Web Apps in Astro and Next.js (next-intl)" />
+  <meta property="og:description"
+    content="Practical patterns for Astro i18n, next-intl App Router routing, dynamic RTL directionality, and CSS/Tailwind logical properties." />
+  <meta property="og:image" content="https://petersadek.dev/imgs/og-peter-new.png" />
+  <meta property="og:image:alt" content="Peter Sadek Portfolio Preview" />
+  <meta property="og:url" content="https://petersadek.dev/articles/multilingual-rtl-astro-nextjs.html" />
+  <meta property="og:site_name" content="Peter Sadek Portfolio" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title"
+    content="Building Multilingual &amp; RTL Web Apps in Astro and Next.js (next-intl)" />
+  <meta name="twitter:description"
+    content="Practical patterns for Astro i18n, next-intl App Router routing, dynamic RTL directionality, and CSS/Tailwind logical properties." />
+  <meta name="twitter:image" content="https://petersadek.dev/imgs/og-peter-new.png" />
+  <meta name="twitter:image:alt" content="Peter Sadek Portfolio Preview" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../scripts.js" defer></script>
+  <link rel="icon" href="../imgs/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="canonical" href="https://petersadek.dev/articles/multilingual-rtl-astro-nextjs.html" />
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Building Multilingual & RTL Web Apps in Astro and Next.js (next-intl)",
+        "description": "How to structure multilingual routing, dynamic dir='rtl' attributes, and CSS logical properties in Astro i18n and Next.js App Router with next-intl.",
+        "datePublished": "2026-12-11",
+        "dateModified": "2026-12-11",
+        "author": {
+          "@type": "Person",
+          "name": "Peter Sadek",
+          "url": "https://petersadek.dev/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Peter Sadek",
+          "url": "https://petersadek.dev/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://petersadek.dev/articles/multilingual-rtl-astro-nextjs.html"
+        },
+        "image": "https://petersadek.dev/imgs/og-peter-new.png",
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://petersadek.dev/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Articles",
+              "item": "https://petersadek.dev/articles/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Multilingual & RTL Web Apps",
+              "item": "https://petersadek.dev/articles/multilingual-rtl-astro-nextjs.html"
+            }
+          ]
+        }
+      }
+    </script>
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a class="logo-holder" href="/">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 2 4 H 17 C 23.6 4 28 8.4 28 14.5 C 28 20.6 23.6 25 17 25 H 7 V 36 H 2 V 20 H 16.5 C 20.4 20 23 17.7 23 14.5 C 23 11.3 20.4 9 16.5 9 H 2 Z"
+              fill="currentColor" />
+            <path d="M 45 4 H 50.5 L 31 36 H 25.5 Z" fill="currentColor" />
+            <rect x="37" y="31" width="17" height="5" class="logo-accent" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Peter Sadek</span>
+          <span class="logo-role">Front-End Developer</span>
+        </div>
+      </a>
+      <nav>
+        <ul id="menu">
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li>
+            <a class="button" href="mailto:peter_sadek@outlook.com">Contact Me</a>
+          </li>
+        </ul>
+        <button type="button" id="darkModeToggle" title="Toggle color theme" aria-label="Toggle color theme">
+          <svg class="modeIcon moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="modeIcon sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a class="mobile-toggle" href="#" onclick="toggleMobileMenu(event)" title="Open navigation menu"
+          aria-label="Open navigation menu">
+          <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            width="48" height="48" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="article-page container">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/articles/">Articles</a>
+        <span aria-hidden="true">/</span>
+        <span>Multilingual &amp; RTL Web Apps</span>
+      </nav>
+
+      <header class="article-header">
+        <div class="article-meta">
+          <span>By Peter Sadek</span>
+          <span>Published December 11, 2026</span>
+          <span>6 min read</span>
+        </div>
+        <h1>Building Multilingual &amp; RTL Web Apps in Astro and Next.js (next-intl)</h1>
+        <p class="article-lead">
+          How to structure locale routing, set <code>dir="rtl"</code> cleanly at the document root, and write directional CSS once across Astro and Next.js App Router applications.
+        </p>
+        <div class="article-tags">
+          <span>Astro i18n</span>
+          <span>next-intl</span>
+          <span>RTL Support</span>
+          <span>CSS Logical Properties</span>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <h2>Start with HTML Semantics: <code>lang</code> and <code>dir</code></h2>
+        <p>
+          Supporting Arabic alongside left-to-right (LTR) languages starts at the root <code>&lt;html&gt;</code> element. Setting both <code>lang</code> (for screen readers, spellcheck, and search indexing) and the <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir" target="_blank" rel="noopener noreferrer"><code>dir</code> global attribute</a> (<code>dir="rtl"</code> or <code>dir="ltr"</code>) ensures text direction, punctuation, scrollbars, and flex/grid flow flip automatically.
+        </p>
+        <p>
+          Having implemented multilingual internationalization across 13+ languages with Arabic RTL in Astro and Next.js corporate portals, as well as bilingual Arabic/English routing in <a href="https://ta7wesha.com/en/" target="_blank" rel="noopener noreferrer">Ta7wesha</a> using <code>next-intl</code>, the cleanest setups separate routing, direction detection, and directional CSS into three predictable layers.
+        </p>
+
+        <h2>1. Locale Routing in Astro (<code>astro.config.mjs</code>)</h2>
+        <p>
+          For content-focused sites and marketing platforms, <a href="https://docs.astro.build/en/guides/internationalization/" target="_blank" rel="noopener noreferrer">Astro's built-in i18n routing</a> lets you declare all supported <code>locales</code>, a <code>defaultLocale</code>, URL prefix behavior, and page fallbacks in <code>astro.config.mjs</code>:
+        </p>
+
+        <pre><code>import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  i18n: {
+    locales: ['en', 'ar', 'fr', 'es'],
+    defaultLocale: 'en',
+    fallback: {
+      fr: 'en',
+    },
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+});</code></pre>
+
+        <p>
+          With <code>prefixDefaultLocale: false</code>, default-locale pages live at paths like <code>/about</code> while localized pages are served under <code>/ar/about</code> or <code>/fr/about</code>. Setting <code>prefixDefaultLocale: true</code> prefixes every locale (such as <code>/en/</code> and <code>/ar/</code>) for uniform URL structure across languages.
+        </p>
+
+        <h2>2. Locale Routing &amp; Dynamic <code>dir</code> in Next.js App Router (<code>next-intl</code>)</h2>
+        <p>
+          For interactive web apps built with Next.js App Router, <a href="https://next-intl.dev/docs/getting-started/app-router" target="_blank" rel="noopener noreferrer"><code>next-intl</code></a> centralizes routing configuration in <code>defineRouting</code>, wires it into middleware, and injects messages plus document direction inside <code>src/app/[locale]/layout.tsx</code>:
+        </p>
+
+        <pre><code>// src/i18n/routing.ts
+import { defineRouting } from 'next-intl/routing';
+
+export const routing = defineRouting({
+  locales: ['en', 'ar'],
+  defaultLocale: 'en',
+  localePrefix: 'as-needed',
+});</code></pre>
+
+        <pre><code>// src/app/[locale]/layout.tsx
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) =&gt; ({ locale }));
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise&lt;{ locale: string }&gt;;
+}) {
+  const { locale } = await params;
+
+  if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const messages = await getMessages();
+  const dir = locale === 'ar' ? 'rtl' : 'ltr';
+
+  return (
+    &lt;html lang={locale} dir={dir}&gt;
+      &lt;body&gt;
+        &lt;NextIntlClientProvider messages={messages}&gt;
+          {children}
+        &lt;/NextIntlClientProvider&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+
+        <h2>3. Write Layout CSS Once with CSS Logical Properties</h2>
+        <p>
+          Hardcoding physical edges (<code>margin-left</code>, <code>padding-right</code>, <code>left: 0</code>, <code>text-align: left</code>) forces you to maintain fragile <code>[dir="rtl"]</code> overrides everywhere. Switching to <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values" target="_blank" rel="noopener noreferrer">CSS Logical Properties</a> (and their matching Tailwind CSS utilities) makes components mirror automatically when <code>dir="rtl"</code> is set:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Physical Property (Avoid)</th>
+                <th>CSS Logical Property</th>
+                <th>Tailwind Utility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>margin-left</code> / <code>margin-right</code></td>
+                <td><code>margin-inline-start</code> / <code>margin-inline-end</code></td>
+                <td><code>ms-*</code> / <code>me-*</code></td>
+              </tr>
+              <tr>
+                <td><code>padding-left</code> / <code>padding-right</code></td>
+                <td><code>padding-inline-start</code> / <code>padding-inline-end</code></td>
+                <td><code>ps-*</code> / <code>pe-*</code></td>
+              </tr>
+              <tr>
+                <td><code>left</code> / <code>right</code></td>
+                <td><code>inset-inline-start</code> / <code>inset-inline-end</code></td>
+                <td><code>start-*</code> / <code>end-*</code></td>
+              </tr>
+              <tr>
+                <td><code>text-align: left</code> / <code>right</code></td>
+                <td><code>text-align: start</code> / <code>end</code></td>
+                <td><code>text-start</code> / <code>text-end</code></td>
+              </tr>
+              <tr>
+                <td><code>border-left</code> / <code>border-right</code></td>
+                <td><code>border-inline-start</code> / <code>border-inline-end</code></td>
+                <td><code>border-s</code> / <code>border-e</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="article-callout">
+          <p>
+            <strong>Watch directional icons and numbers:</strong> While layout flips in RTL, directional arrows (back/next chevrons) often need to mirror, whereas phone numbers, currency tickers, and code blocks generally stay left-to-right.
+          </p>
+        </div>
+
+        <section class="article-references">
+          <h2>References</h2>
+          <ul>
+            <li><a href="https://docs.astro.build/en/guides/internationalization/" target="_blank" rel="noopener noreferrer">Astro Documentation: Internationalization (i18n) Routing</a></li>
+            <li><a href="https://next-intl.dev/docs/getting-started/app-router" target="_blank" rel="noopener noreferrer">next-intl Documentation: App Router Setup</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values" target="_blank" rel="noopener noreferrer">MDN Web Docs: CSS Logical Properties and Values</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir" target="_blank" rel="noopener noreferrer">MDN Web Docs: HTML dir Global Attribute</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <nav class="article-back-nav" aria-label="Article navigation">
+        <a href="/articles/">&larr; All Articles</a>
+        <a href="/">Back to Portfolio &rarr;</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <a class="logo-holder" href="/">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M 2 4 H 17 C 23.6 4 28 8.4 28 14.5 C 28 20.6 23.6 25 17 25 H 7 V 36 H 2 V 20 H 16.5 C 20.4 20 23 17.7 23 14.5 C 23 11.3 20.4 9 16.5 9 H 2 Z"
+              fill="currentColor" />
+            <path d="M 45 4 H 50.5 L 31 36 H 25.5 Z" fill="currentColor" />
+            <rect x="37" y="31" width="17" height="5" class="logo-accent" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Peter Sadek</span>
+          <span class="logo-role">Front-End Developer</span>
+        </div>
+      </a>
+      <p class="footer-tagline">
+        Building intuitive, pixel-perfect experiences.
+      </p>
+      <div class="footer-socials">
+        <a href="https://github.com/PeterSadek" target="_blank" rel="noopener noreferrer" class="icon-btn"
+          aria-label="Peter Sadek on GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/peter-sadek-9317611b3/" target="_blank" rel="noopener noreferrer"
+          class="icon-btn" aria-label="Peter Sadek on LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect width="4" height="12" x="2" y="9" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href="mailto:Peter_Sadek@outlook.com" class="icon-btn" aria-label="Email Peter Sadek">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+
+</html>
