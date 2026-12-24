@@ -148,15 +148,46 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const escapeHtml = (str) =>
+    String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  const formatBotMessage = (str) => {
+    let html = escapeHtml(str);
+    // Allow only http(s) and mailto links from markdown syntax
+    html = html.replace(
+      /\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+    html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    html = html.replace(/^[*-]\s+/gm, "&bull; ");
+    html = html.replace(/\r?\n/g, "<br>");
+    return html;
+  };
+
   const addMessageToChat = (message, role) => {
     const li = document.createElement("li");
     li.classList.add("chat-message-item", role);
-    li.innerHTML = `
-            <span class="avatar ${role}">${
-      role === "user" ? "You" : "AI"
-    }</span>
-            <div class="message ${role}">${message}</div>
-          `;
+
+    const avatar = document.createElement("span");
+    avatar.classList.add("avatar", role);
+    avatar.textContent = role === "user" ? "You" : "AI";
+
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("message", role);
+    if (role === "bot") {
+      messageDiv.innerHTML = formatBotMessage(message);
+    } else {
+      messageDiv.textContent = message;
+    }
+
+    li.appendChild(avatar);
+    li.appendChild(messageDiv);
     chatLog.appendChild(li);
     chatLogArea.scrollTop = chatLogArea.scrollHeight;
   };
