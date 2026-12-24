@@ -109,6 +109,7 @@ body > header {
             align-items: center;
             font-weight: 600;
             color: var(--base-800);
+            margin-right: 0;
 
             &:hover {
                 text-decoration: none;
@@ -348,11 +349,12 @@ body.dark-mode > header {
     &.contactBtn {
         background-color: white;
         color: black;
+        border: 1px solid rgba(0, 0, 0, 0.12);
 
         &:hover {
-            background-color: var(--base-100);
-            color: var(--base);
-
+            background-color: #f8fafc;
+            border-color: #0a61ae;
+            color: #0a61ae;
         }
     }
 
@@ -361,8 +363,8 @@ body.dark-mode > header {
         color: white;
 
         &:hover {
-            background-color: var(--base);
-            color: var(--base-100);
+            background-color: #1f2937;
+            color: white;
         }
     }
 }
@@ -618,9 +620,14 @@ h3 {
         border-radius: 30px;
         padding: 30px;
         display: flex;
+        gap: 30px;
 
         @media (max-width:1024px) {
             flex-direction: column;
+        }
+
+        @media (max-width: 480px) {
+            padding: 20px;
         }
 
         .left-column {
@@ -628,20 +635,21 @@ h3 {
 
             ul {
                 list-style-type: none;
+                display: flex;
+                flex-wrap: wrap;
                 gap: 10px;
-                margin-right: 100px;
-                margin-bottom: 20px;
-
-                @media (max-width:768px) {
-                    margin-right: 20px;
-                }
+                margin-right: 0;
+                margin-bottom: 24px;
 
                 li {
                     display: inline-block;
-                    background-color: var(--blue-400);
-                    border-radius: 15px;
-                    padding: 10px 20px;
-                    margin-bottom: 10px;
+                    background-color: var(--base-100);
+                    color: var(--base-800);
+                    border: 1px solid rgba(128, 128, 128, 0.2);
+                    border-radius: 12px;
+                    padding: 8px 16px;
+                    font-size: 16px;
+                    margin-bottom: 0;
                 }
             }
         }
@@ -838,10 +846,6 @@ h3 {
         padding: 0 5px;
     }
 
-    .project .tech:hover {
-        text-decoration: underline;
-    }
-
 }
 
 footer {
@@ -857,6 +861,7 @@ footer {
         display: flex;
         flex-direction: column;
         align-items: center;
+        gap: 12px;
 
         div {
             display: flex;
@@ -877,6 +882,7 @@ footer {
             align-items: center;
             font-weight: 600;
             color: var(--base-800);
+            margin-right: 0;
 
             &:hover {
                 text-decoration: none;
@@ -1128,8 +1134,9 @@ body.dark-mode footer {
     position: absolute;
     bottom: 4.5rem;
     right: 0;
-    width: 20rem;
+    width: min(22rem, calc(100vw - 2rem));
     height: 30rem;
+    max-height: calc(100dvh - 6rem);
     border-radius: 1.5rem;
     background-color: var(--base-200);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -1263,6 +1270,19 @@ body.dark-mode footer {
     background-color: var(--blue-100);
     color: var(--base-800);
     border-bottom-left-radius: 0;
+    line-height: 1.5;
+
+    a {
+        color: var(--blue-800);
+        text-decoration: underline;
+    }
+
+    code {
+        font-size: 0.9em;
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: rgba(0, 0, 0, 0.08);
+    }
 }
 
 .chat-message-item .message.user {
@@ -1297,16 +1317,13 @@ body.dark-mode footer {
 
 #user-input {
     flex: 1;
-    padding: 1rem;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
     border-radius: 0.75rem;
     background-color: var(--base-200);
     border: 1px solid var(--base-400);
-    color: var(--base);
-
-    @media (max-width: 420px) {
-        width: 11rem;
-    }
-
+    color: var(--base-800);
 }
 
 #user-input:focus {
@@ -1327,13 +1344,6 @@ body.dark-mode footer {
 
 #send-button:hover {
     opacity: 0.8;
-}
-
-@media (max-width: 768px) {
-    #chat-box-widget {
-        width: 90vw;
-        right: 2vw;
-    }
 }
 
 /* animations */
