@@ -773,6 +773,7 @@ h3 {
         display: block;
         overflow: hidden;
         aspect-ratio: 2 / 1;
+        background-color: var(--base-100);
     }
 
     .project>a:first-of-type img {
