@@ -4,38 +4,46 @@ function toggleMobileMenu(event) {
 }
 
 const darkModeToggle = document.getElementById("darkModeToggle");
-const body = document.body;
+const root = document.documentElement;
 const iconMoon = darkModeToggle ? darkModeToggle.querySelector(".moon") : null;
 const iconSun = darkModeToggle ? darkModeToggle.querySelector(".sun") : null;
 
-function setTheme(theme) {
+function setTheme(theme, persist = true) {
   if (theme === "dark") {
-    body.classList.add("dark-mode");
+    root.classList.add("dark-mode");
     if (iconMoon) iconMoon.classList.remove("active");
     if (iconSun) iconSun.classList.add("active");
   } else {
-    body.classList.remove("dark-mode");
+    root.classList.remove("dark-mode");
     if (iconSun) iconSun.classList.remove("active");
     if (iconMoon) iconMoon.classList.add("active");
   }
-  localStorage.setItem("theme", theme);
+  if (persist) {
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {}
+  }
 }
 
-const savedTheme = localStorage.getItem("theme");
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem("theme");
+} catch (e) {}
+
 if (savedTheme) {
-  setTheme(savedTheme);
+  setTheme(savedTheme, false);
 } else if (
   window.matchMedia &&
   window.matchMedia("(prefers-color-scheme: dark)").matches
 ) {
-  setTheme("dark");
+  setTheme("dark", false);
 } else {
-  setTheme("light");
+  setTheme("light", false);
 }
 
 if (darkModeToggle) {
   darkModeToggle.addEventListener("click", () => {
-    if (body.classList.contains("dark-mode")) {
+    if (root.classList.contains("dark-mode")) {
       setTheme("light");
     } else {
       setTheme("dark");
